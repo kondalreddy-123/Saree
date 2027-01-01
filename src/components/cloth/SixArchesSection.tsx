@@ -16,6 +16,26 @@ export default function SixArchesSection({ id, isDraped }: SixArchesSectionProps
   const sectionRef = useRef<HTMLElement | null>(null);
   const rowRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const scrollInitRef = useRef(false);
+
+  const scrollToArch = (idx: number, smooth = true) => {
+    const row = rowRef.current;
+    const card = cardRefs.current[idx];
+    if (!row || !card || window.innerWidth >= 900) return;
+    const targetLeft = card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2;
+    row.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: smooth ? "smooth" : "auto",
+    });
+  };
+
+  useEffect(() => {
+    if (scrollInitRef.current) return;
+    if (typeof window !== "undefined" && window.innerWidth < 900) {
+      scrollInitRef.current = true;
+      window.requestAnimationFrame(() => scrollToArch(activeIndex, false));
+    }
+  }, [activeIndex]);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -135,6 +155,7 @@ export default function SixArchesSection({ id, isDraped }: SixArchesSectionProps
                 onClick={() => {
                   setUserControlled(true);
                   setActiveIndex(idx);
+                  scrollToArch(idx);
                 }}
               >
                 <div className="arch-frame">
@@ -181,6 +202,23 @@ export default function SixArchesSection({ id, isDraped }: SixArchesSectionProps
               </div>
             );
           })}
+        </div>
+
+        <div className="arches-mobile-dots" aria-label="Select mood">
+          {sixArchItems.map((arch, idx) => (
+            <button
+              key={`dot-${arch.id}`}
+              type="button"
+              aria-label={arch.name}
+              aria-pressed={idx === activeIndex}
+              className={`arches-mobile-dot ${idx === activeIndex ? "is-active" : ""}`}
+              onClick={() => {
+                setUserControlled(true);
+                setActiveIndex(idx);
+                scrollToArch(idx);
+              }}
+            />
+          ))}
         </div>
       </div>
     </section>

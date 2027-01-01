@@ -183,11 +183,15 @@ export default function TryALookSection({
               <div
                 key={piece.id}
                 className={`try-look-piece ${inspectedPiece?.id === piece.id ? "is-active" : ""}`}
-                onMouseEnter={() => setInspectedPiece(piece)}
-                onMouseLeave={() => setInspectedPiece(null)}
-                onPointerDown={() => setInspectedPiece(piece)}
-                onPointerUp={() => setInspectedPiece(null)}
-                onPointerCancel={() => setInspectedPiece(null)}
+                onMouseEnter={() => {
+                  if (window.matchMedia("(hover: hover)").matches) setInspectedPiece(piece);
+                }}
+                onMouseLeave={() => {
+                  if (window.matchMedia("(hover: hover)").matches) setInspectedPiece(null);
+                }}
+                onClick={() =>
+                  setInspectedPiece((prev) => (prev?.id === piece.id ? null : piece))
+                }
               >
                 <img src={piece.picture} alt={piece.name} loading="lazy" className="try-look-piece-img" />
                 <div className="try-look-piece-meta">

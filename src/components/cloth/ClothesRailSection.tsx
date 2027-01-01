@@ -87,7 +87,8 @@ export default function ClothesRailSection({
     if (!isInView || inspected) return;
     if (
       typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        window.innerWidth < 768)
     ) {
       return;
     }
@@ -149,6 +150,7 @@ export default function ClothesRailSection({
   }, [isInView, inspected, visibleGarments.length]);
 
   const handleRailPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
     const track = railTrackRef.current;
     if (!track) return;
     const rect = track.getBoundingClientRect();

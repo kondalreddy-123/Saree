@@ -1141,6 +1141,7 @@ body {
 .arch-mood-line { margin: 0; font-size: 0.92rem; font-weight: 700; color: #ffffff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
 .arch-label-btn { background: transparent; border: none; padding: 0.2rem 0.4rem; font-family: var(--cloth-font); font-size: 0.86rem; font-weight: 600; color: var(--cloth-grey); cursor: pointer; }
 .arch-item.is-open .arch-label-btn { color: var(--cloth-kumkum); font-weight: 800; }
+.arches-mobile-dots { display: none; }
 
 /* ==========================================================================
    Try a Full Look (Section 04)

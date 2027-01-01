@@ -294,33 +294,41 @@
   }
 
   /* ========================================================================
-     2. Six Curtained Arches
+     2. Six Curtained Arches — crisp horizontal swipe, wider reveal & dots
      ======================================================================== */
   .arches-shell {
     height: 100%;
     min-height: 0;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 0.65rem;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0.55rem;
+  }
+
+  .arches-header {
+    gap: 0.25rem;
   }
 
   .arches-caption {
-    font-size: 0.82rem;
-    line-height: 1.35;
+    font-size: 0.8rem;
+    line-height: 1.3;
   }
 
   .arches-row {
     height: 100%;
     min-height: 0;
-    padding: 0.15rem 10vw 0.25rem;
+    padding: 0.15rem 12vw 0.25rem;
     align-items: stretch;
+    gap: 0.85rem;
+    scroll-snap-type: x proximity;
   }
 
   .arch-item {
-    flex: 0 0 74vw;
+    flex: 0 0 76vw;
+    max-width: 300px;
     height: 100%;
     min-height: 0;
-    gap: 0.4rem;
+    gap: 0.35rem;
+    scroll-snap-align: center;
   }
 
   .arch-frame {
@@ -329,22 +337,60 @@
     height: auto;
   }
 
+  .arch-item.is-open .arch-curtain--left,
+  .arch-item.is-open .arch-curtain--right {
+    transform: scaleX(0.16);
+  }
+
+  .arch-open-overlay {
+    padding: 0.9rem 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .arch-mood-line {
+    font-size: 0.86rem;
+  }
+
   .arch-label-btn {
     font-size: 0.86rem;
-    min-height: 2.25rem;
-    padding: 0.2rem 0.4rem;
+    min-height: 2.2rem;
+    padding: 0.15rem 0.4rem;
     flex-shrink: 0;
   }
 
+  .arches-mobile-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.1rem 0 0.15rem;
+  }
+
+  .arches-mobile-dot {
+    width: 0.52rem;
+    height: 0.52rem;
+    padding: 0;
+    border: none;
+    border-radius: 9999px;
+    background: rgba(28, 22, 20, 0.2);
+    cursor: pointer;
+    transition: width 220ms var(--ease-silk), background-color 220ms var(--ease-silk);
+  }
+
+  .arches-mobile-dot.is-active {
+    width: 1.55rem;
+    background: var(--cloth-kumkum);
+  }
+
   /* ========================================================================
-     3. Try a Full Look
+     3. Try a Full Look — clear tappable piece cards & easy controls
      ======================================================================== */
   .try-look-shell {
     height: 100%;
     min-height: 0;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .try-look-stage-col {
@@ -352,11 +398,15 @@
     min-height: 0;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: 0.35rem;
+    gap: 0.3rem;
+  }
+
+  .try-look-header {
+    gap: 0.15rem;
   }
 
   .try-look-sub {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .try-look-lineup {
@@ -365,21 +415,31 @@
   }
 
   .try-look-woman {
-    width: clamp(120px, 34vw, 170px);
-    height: 96%;
+    width: clamp(128px, 37vw, 178px);
+    height: 98%;
+  }
+
+  .try-look-controls {
+    gap: 0.75rem;
+  }
+
+  .try-look-arrow {
+    width: 2.45rem;
+    height: 2.45rem;
   }
 
   .try-look-pieces-col {
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .try-look-pieces-grid {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
-    gap: 0.65rem;
-    padding-bottom: 0.2rem;
+    gap: 0.55rem;
+    padding: 0.1rem 0.05rem 0.2rem;
     scrollbar-width: none;
+    scroll-snap-type: x proximity;
   }
 
   .try-look-pieces-grid::-webkit-scrollbar {
@@ -387,38 +447,80 @@
   }
 
   .try-look-piece {
-    flex: 0 0 42vw;
-    max-width: 155px;
-    gap: 0.35rem;
+    flex: 0 0 43vw;
+    max-width: 158px;
+    gap: 0.32rem;
+    padding: 0.35rem;
+    border-radius: 0.7rem;
+    background: var(--cloth-ivory);
+    border: 1px solid rgba(28, 22, 20, 0.1);
+    scroll-snap-align: start;
+  }
+
+  .try-look-piece.is-active {
+    border-color: var(--cloth-kumkum);
+    background: #fff8f2;
   }
 
   .try-look-piece-img {
     aspect-ratio: 16 / 10;
+    border-radius: 0.45rem;
+  }
+
+  .try-look-piece-meta {
+    align-items: center;
+    gap: 0.35rem;
   }
 
   .try-look-piece-name {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .try-look-piece-price {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
+  }
+
+  .try-look-piece-add {
+    width: 2.05rem;
+    height: 2.05rem;
   }
 
   .try-look-summary {
-    padding-top: 0.45rem;
-    gap: 0.5rem;
-    flex-wrap: wrap;
+    padding-top: 0.4rem;
+    gap: 0.45rem;
+    flex-wrap: nowrap;
+    align-items: center;
   }
 
   .try-look-price-final {
-    font-size: 1.08rem;
+    font-size: 1.05rem;
+  }
+
+  .try-look-price-strike {
+    font-size: 0.76rem;
   }
 
   .try-look-bundle-note {
+    font-size: 0.68rem;
+  }
+
+  .try-look-actions {
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .try-look-actions .cloth-pill-btn {
+    padding: 0.35rem 0.38rem 0.35rem 0.8rem;
     font-size: 0.74rem;
+    min-height: 2.4rem;
+  }
+
+  .try-look-wish-btn {
+    width: 2.4rem;
+    height: 2.4rem;
   }
 
   /* ========================================================================
@@ -429,7 +531,7 @@
     min-height: 0;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
   .endless-ribbon-stage {
@@ -438,24 +540,29 @@
   }
 
   .endless-panel {
-    width: clamp(175px, 52vw, 230px);
+    width: clamp(180px, 54vw, 235px);
   }
 
   .endless-footer-bar {
-    gap: 0.55rem;
+    gap: 0.5rem;
+  }
+
+  .endless-arrow-btn {
+    width: 2.45rem;
+    height: 2.45rem;
   }
 
   .endless-panel-name {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
   }
 
   .endless-panel-note {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .endless-panel-price {
-    font-size: 0.98rem;
-    margin: 0.1rem 0 0.25rem;
+    font-size: 0.96rem;
+    margin: 0.08rem 0 0.2rem;
   }
 
   /* ========================================================================
@@ -466,13 +573,18 @@
     min-height: 0;
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr);
-    gap: 0.5rem;
+    gap: 0.45rem;
+  }
+
+  .wheel-arrow-btn {
+    width: 2.45rem;
+    height: 2.45rem;
   }
 
   .wheel-filters {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
 
   .wheel-kind-pills {
@@ -506,28 +618,34 @@
 
   .wheel-card {
     top: 54%;
-    width: clamp(175px, 54vw, 225px);
-    height: min(74%, 275px);
+    width: clamp(185px, 56vw, 232px);
+    height: min(74%, 285px);
   }
 
   .wheel-card-woman {
     bottom: 4.1rem;
   }
 
+  .wheel-card-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
   /* ========================================================================
-     6. Clothes Rail
+     6. Clothes Rail — smooth touch swipe, larger hangers & crisp inspect modal
      ======================================================================== */
   .rail-shell {
     height: 100%;
     min-height: 0;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
   .rail-header {
     align-items: flex-start;
     text-align: left;
+    gap: 0.2rem;
   }
 
   .rail-subtitle {
@@ -537,36 +655,78 @@
   .rail-stage {
     height: 100%;
     min-height: 0;
-    padding-top: 1rem;
+    padding-top: 0.85rem;
+    justify-content: flex-start;
+    scroll-snap-type: x proximity;
   }
 
   .rail-hangers-row {
     justify-content: flex-start;
     min-width: max-content;
-    padding: 0 0.5rem;
+    gap: 0.7rem;
+    padding: 0 0.75rem;
   }
 
   .rail-hanger-item {
-    flex: 0 0 34vw;
-    min-width: 112px;
-    max-width: 145px;
+    flex: 0 0 38vw;
+    min-width: 126px;
+    max-width: 158px;
+    scroll-snap-align: center;
+  }
+
+  .rail-sheet {
+    transform: none;
   }
 
   .rail-filter-bar {
     width: 100%;
-    padding: 0.35rem 0.45rem;
+    padding: 0.35rem 0.42rem;
+    gap: 0.35rem;
+  }
+
+  .rail-bar-arrow {
+    width: 2.25rem;
+    height: 2.25rem;
   }
 
   .rail-kind-pill {
-    min-height: 2.3rem;
+    min-height: 2.35rem;
     padding: 0.42rem 0.82rem;
     font-size: 0.78rem;
   }
 
+  .rail-inspect-backdrop {
+    padding: 0.6rem;
+    align-items: flex-end;
+  }
+
   .rail-inspect-card {
-    width: min(100%, 96vw);
-    max-height: 88dvh;
+    width: 100%;
+    max-height: 90dvh;
     overflow-y: auto;
+    padding: 1.15rem 1rem calc(1.15rem + var(--safe-bottom));
+    gap: 0.9rem;
+    border-radius: 1.25rem;
+  }
+
+  .rail-inspect-img {
+    max-height: 40dvh;
+    width: auto;
+    max-width: 100%;
+    object-fit: cover;
+  }
+
+  .rail-inspect-name {
+    font-size: 1.28rem;
+  }
+
+  .rail-inspect-actions {
+    flex-wrap: wrap;
+  }
+
+  .rail-inspect-actions .cloth-pill-btn {
+    flex: 1;
+    justify-content: space-between;
   }
 
   /* ========================================================================
